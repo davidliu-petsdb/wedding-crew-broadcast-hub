@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.gitignore
+data
+*.db
+.env
+.env.*
+!.env.example
+README.md
+npm-debug.log

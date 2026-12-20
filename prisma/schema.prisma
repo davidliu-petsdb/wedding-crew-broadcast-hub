@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  image     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Announcement {
+  id          String            @id @default(cuid())
+  title       String
+  body        String
+  tag         String
+  pinned      Boolean           @default(false)
+  authorEmail String
+  authorName  String
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  acks        Acknowledgement[]
+
+  @@index([pinned, createdAt])
+}
+
+model Acknowledgement {
+  id             String       @id @default(cuid())
+  announcementId String
+  email          String
+  name           String
+  createdAt      DateTime     @default(now())
+  announcement   Announcement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+
+  @@unique([announcementId, email])
+  @@index([email])
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  email     String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
