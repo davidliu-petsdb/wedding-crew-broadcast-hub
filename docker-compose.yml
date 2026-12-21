@@ -1,0 +1,15 @@
+services:
+  wedding-crew:
+    build: .
+    container_name: wedding-crew-broadcast-hub
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: file:/app/data/wedding.db
+      AUTH_TRUST_HOST: "true"
+      NODE_ENV: production
+    volumes:
+      - ./data:/app/data
